@@ -8,8 +8,9 @@ class N624Latex < Formula
   sha256 "5be951b1d9c1301be305ca37a6620fa758327f8a9378cba6b787706e267a1e03"
   license "Apache-2.0"
 
-  depends_on "node@24"
+  depends_on arch: :arm64
   depends_on :macos
+  depends_on "node@24"
 
   def install
     libexec.install "app", "skill"
