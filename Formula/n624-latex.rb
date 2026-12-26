@@ -3,9 +3,9 @@ require "shellwords"
 class N624Latex < Formula
   desc "Render LaTeX documents using LaTeX Renderer"
   homepage "https://github.com/n624-dev/latex-renderer"
-  url "https://github.com/n624-dev/latex-renderer/releases/download/v1.9.0/latex-renderer-client-1.9.0.zip"
-  version "1.9.0"
-  sha256 "839bec2635c5281cd1f2736b3d96d8407a203be04aa737dfc38f3a8b1827db2d"
+  url "https://github.com/n624-dev/latex-renderer/releases/download/v1.10.0/latex-renderer-client-1.10.0.zip"
+  version "1.10.0"
+  sha256 "fa90d76f0b52d5fa2655ab4983449f3f4897a68b7008536a2fc170a897dd050d"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -14,6 +14,7 @@ class N624Latex < Formula
 
   def install
     libexec.install "app", "skill"
+    pkgshare.install "LUCIDE-LICENSE.txt"
     pkgshare.install "LICENSE" if File.exist?("LICENSE")
     bin.mkpath
     entries = {
