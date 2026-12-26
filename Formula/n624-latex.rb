@@ -3,9 +3,9 @@ require "shellwords"
 class N624Latex < Formula
   desc "Render LaTeX documents using LaTeX Renderer"
   homepage "https://github.com/n624-dev/latex-renderer"
-  url "https://github.com/n624-dev/latex-renderer/releases/download/v1.8.2/latex-renderer-client-1.8.2.zip"
-  version "1.8.2"
-  sha256 "823ab7052aef11b84eed33b251fe822df5da50e1abf055d9ce7187a39eb9195d"
+  url "https://github.com/n624-dev/latex-renderer/releases/download/v1.9.0/latex-renderer-client-1.9.0.zip"
+  version "1.9.0"
+  sha256 "839bec2635c5281cd1f2736b3d96d8407a203be04aa737dfc38f3a8b1827db2d"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -29,11 +29,19 @@ class N624Latex < Formula
         "LATEX_RENDER_INSTALL_DIRECTORY" => opt_libexec.to_s,
         "LATEX_RENDER_BIN_DIRECTORY"     => (HOMEBREW_PREFIX/"bin").to_s,
       }
-      settings["N624_LATEX_COMMAND"] = "1" if name == "n624-latex"
       if name == "latex-renderer-mcp"
         settings["LATEX_RENDER_CLI_PATH"] = (HOMEBREW_PREFIX/"bin/latex-render").to_s
       end
       exports = settings.map { |key, value| "export #{key}=#{Shellwords.escape(value)}" }
+      if name == "n624-latex"
+        mcp = Shellwords.join([node.to_s, (libexec/"app/latex-renderer-mcp.cjs").to_s])
+        exports << 'if [ "$1" = mcp ]; then'
+        exports << '  shift'
+        exports << "  export LATEX_RENDER_CLI_PATH=#{Shellwords.escape((HOMEBREW_PREFIX/"bin/latex-render").to_s)}"
+        exports << "  exec #{mcp} \"$@\""
+        exports << 'fi'
+        exports << 'export N624_LATEX_COMMAND=1'
+      end
       command = Shellwords.join([node.to_s, (libexec/"app"/entry).to_s])
       launcher = bin/name
       launcher.write(["#!/bin/sh", *exports, "exec #{command} \"$@\"", ""].join("\n"))
