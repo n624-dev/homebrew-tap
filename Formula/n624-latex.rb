@@ -3,9 +3,9 @@ require "shellwords"
 class N624Latex < Formula
   desc "Render LaTeX documents using LaTeX Renderer"
   homepage "https://github.com/n624-dev/latex-renderer"
-  url "https://github.com/n624-dev/latex-renderer/releases/download/v1.12.0/latex-renderer-client-1.12.0.zip"
-  version "1.12.0"
-  sha256 "484206a1dbf8dfa2945955549c56ea50e24983e10451f2b69bf1bb0d504899a0"
+  url "https://github.com/n624-dev/latex-renderer/releases/download/v1.12.1/latex-renderer-client-1.12.1.zip"
+  version "1.12.1"
+  sha256 "950a9de1a8325e206a27216f4d4570602240272cb7174e4669939f64acb13a90"
   license "Apache-2.0"
 
   depends_on arch: :arm64
